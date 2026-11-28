@@ -1,0 +1,40 @@
+[project]
+name = "cadbuildr-bikes"
+version = "0.1.0"
+description = "Bicycle frames and components as code: a stack/reach geometry solver, butted and tapered tube sets with true saddle mitres, BB shells (BSA, T47, BB86/BB92, PF30), SHIS head tubes, QR / thru-axle / Boost dropouts, flat and post brake mounts, lugs and fillet-brazed joints, a rigid steel fork, ETRTO wheel envelopes, clearance checks and a cut list / BOM"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.4.0",
+    "cadbuildr-stdlib>=0.5.0,<0.6.0",
+    "numpy>=2.2.6,<3.0.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): id = import root.
+[project.entry-points."cadbuildr.libraries"]
+bikes = "cadbuildr.bikes"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
